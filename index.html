@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#020617" />
+    <meta name="description" content="تطبيق المجلس الرمضاني - مسابقات وثقافة إيمانية بروح ولائية." />
+    
+    <title>المجلس الرمضاني</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+      :root {
+        --deep-emerald: #022c22;
+        --royal-gold: #fbbf24;
+        --night-blue: #020617;
+      }
+      
+      body {
+        font-family: 'Tajawal', sans-serif;
+        background: var(--night-blue);
+        color: #f8fafc;
+        margin: 0;
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+      }
+
+      .font-amiri { font-family: 'Amiri', serif; }
+
+      .ramadan-gradient {
+        background: radial-gradient(circle at top right, #064e3b 0%, #020617 70%, #000 100%);
+        min-height: 100vh;
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+      }
+
+      .golden-text {
+        background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% auto;
+        animation: shine 4s linear infinite;
+      }
+
+      @keyframes shine {
+        to { background-position: 200% center; }
+      }
+
+      .glass-card {
+        background: rgba(2, 44, 34, 0.5);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(251, 191, 36, 0.2);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.3;
+        pointer-events: none;
+        animation: twinkle var(--duration) ease-in-out infinite;
+      }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.3; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.3); }
+      }
+
+      /* Hide scrollbar but keep functionality */
+      .scroll-hide::-webkit-scrollbar { display: none; }
+      .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+      #root {
+        position: relative;
+        z-index: 10;
+        min-height: 100vh;
+      }
+    </style>
+    
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "@google/genai": "https://esm.sh/@google/genai@1.41.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div class="ramadan-gradient"></div>
+    <div id="stars-container" class="fixed inset-0 pointer-events-none z-[-1]"></div>
+    <div id="root"></div>
+
+    <script>
+      const container = document.getElementById('stars-container');
+      const count = window.innerWidth < 768 ? 30 : 60;
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = (Math.random() * 2 + 0.5) + 'px';
+        star.style.width = size;
+        star.style.height = size;
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--duration', (Math.random() * 4 + 2) + 's');
+        container.appendChild(star);
+      }
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

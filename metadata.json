@@ -1,0 +1,10 @@
+{
+  "name": "تطبيق المجلس الرمضاني",
+  "short_name": "المجلس الرمضاني",
+  "description": "تطبيق تفاعلي للمسابقات الرمضانية وقصص الأنبياء (ع) من جمعية الإمام الحسين عليه السلام القرآنية.",
+  "theme_color": "#020617",
+  "background_color": "#020617",
+  "display": "standalone",
+  "orientation": "portrait",
+  "requestFramePermissions": []
+}
